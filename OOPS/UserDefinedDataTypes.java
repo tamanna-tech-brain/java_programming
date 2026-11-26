@@ -7,6 +7,10 @@ public class UserDefinedDataTypes {
         String name;
         int rno;
         double cgpa;
+        void print(){
+            System.out.println(name+ " "+rno+ " "+cgpa);
+
+        }
     }
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
@@ -30,12 +34,16 @@ public class UserDefinedDataTypes {
         s4.rno = 207;
         s4.cgpa = sc.nextDouble();
 
-        System.out.println(s1.name+ " "+ s1.rno+ " "+s1.cgpa);
-        System.out.println(s2.name+ " "+ s2.rno+ " "+s2.cgpa);
-        System.out.println(s3.name+ " "+ s3.rno+ " "+s3.cgpa);
-        System.out.println(s4.name+ " "+ s4.rno+ " "+s4.cgpa);
+        // System.out.println(s1.name+ " "+ s1.rno+ " "+s1.cgpa);
+        // System.out.println(s2.name+ " "+ s2.rno+ " "+s2.cgpa);
+        // System.out.println(s3.name+ " "+ s3.rno+ " "+s3.cgpa);
+        // System.out.println(s4.name+ " "+ s4.rno+ " "+s4.cgpa);
         s1.cgpa = 9.8;
-        System.out.println(s1.name+ " "+ s1.rno+ " "+s1.cgpa);
+        // System.out.println(s1.name+ " "+ s1.rno+ " "+s1.cgpa);
+        s1.print();
+        s2.print();
+        s3.print();
+        s4.print();
 
     }
 }
