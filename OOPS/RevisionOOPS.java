@@ -21,5 +21,6 @@ public class RevisionOOPS {
        Pokemon p1 = new Pokemon("Electric",70);
        p1.print();
        System.out.println(p1.getPower());
+       final int x = 89;   // x can not be changed
     } 
 }
