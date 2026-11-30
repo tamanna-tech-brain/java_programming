@@ -1,7 +1,5 @@
 package LinkedList;
-
 import java.util.Scanner;
-
 public class DeleteMiddle {
     public static class Node{
         int val;
@@ -33,14 +31,15 @@ public class DeleteMiddle {
     // System.out.println("Middle element: " + temp.val);
     // prev.next = temp.next;
         Node prev = null;
-        Node slow = prev;
+        Node slow = head;
         Node fast = head;
         while(fast != null && fast.next != null) {
+            prev = slow;
             slow = slow.next;
             fast = fast.next.next;
         }
         System.out.println(slow.val);
-        slow.next=fast.next;
+        prev.next=slow.next;
     }
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
