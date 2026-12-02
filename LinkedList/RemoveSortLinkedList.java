@@ -1,0 +1,48 @@
+package LinkedList;
+
+import java.util.Scanner;
+
+public class RemoveSortLinkedList {
+    public static class Node {
+        int val;
+        Node next;
+        Node(int val) {
+            this.val = val;
+        }
+    }
+    public static void display(Node head) {
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.val + " ");
+            temp = temp.next;
+        }
+        System.out.println("");
+    }
+    public static void removeDuplicate(Node head){
+        Node i = head;
+        Node j = head.next;
+        while(j!=null){
+          if(i.val==j.val){
+            j = j.next;
+          }else{
+            i.next =j;
+            i=j;
+          }
+        }
+        i.next=null;
+    }
+    public static void main(String[] args){
+      Scanner sc = new Scanner(System.in);
+        Node a1 = new Node(sc.nextInt());
+        Node a2 = new Node(sc.nextInt());
+        Node a3 = new Node(sc.nextInt());
+        Node a4 = new Node(sc.nextInt());
+        Node a5 = new Node(sc.nextInt());
+        a1.next = a2;
+        a2.next = a3;
+        a3.next = a4;
+        a4.next = a5;
+        removeDuplicate(a1);
+        display(a1);
+    }
+}
