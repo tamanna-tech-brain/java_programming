@@ -1,7 +1,5 @@
 package LinkedList;
-
 import java.util.Scanner;
-
 public class SortLLMergeSort {
     public static class Node {
         int val;
@@ -71,9 +69,7 @@ public class SortLLMergeSort {
         e.next = f;
         System.out.println("Original Linked List:");
         display(head);
-
         head = mergeSort(head);
-
         System.out.println("Sorted Linked List:");
         display(head);
     }
