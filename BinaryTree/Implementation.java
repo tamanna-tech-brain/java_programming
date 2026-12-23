@@ -23,12 +23,16 @@ public class Implementation{
     }
     private static void display(Node root){
         if(root==null) return;
-        System.out.print(root.val+" ");
+        // System.out.print(root.val+" ");
         // display(root.left);
         // display(root.right);
 
 
-        display(root.right);
+        // display(root.right);
+        // display(root.left);
+
         display(root.left);
+        System.out.print(root.val+" ");
+        display(root.right);
     }
 }
