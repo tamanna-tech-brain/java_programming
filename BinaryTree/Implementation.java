@@ -31,8 +31,8 @@ public class Implementation{
         // display(root.right);
         // display(root.left);
 
-        display(root.left);
-        System.out.print(root.val+" ");
-        display(root.right);
-    }
+        display(root.left);    //left ki values
+        System.out.print(root.val+" ");  //root ki values
+        display(root.right);   // right ki values
+    } 
 }
