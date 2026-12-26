@@ -1,10 +1,22 @@
 package BinaryTree;
+
+import java.util.LinkedList;
+import java.util.Queue;
+
 class Node{
     int val;
     Node left;
     Node right;
     Node(int val){
         this.val = val;
+    }
+}
+class Pair{
+    Node node;
+    int level;
+    Pair(Node node, int level){
+        this.node = node;
+        this.level = level;
     }
 }
 public class Implementation{
@@ -27,6 +39,8 @@ public class Implementation{
         System.out.println(max(a));
         System.out.println(min(a));
         System.out.println(levels(a));
+        levelOrder(a);
+        levelOrderLineWise(a);
     }
     private static int size(Node root){
         if(root==null) return 0;
@@ -51,6 +65,33 @@ public class Implementation{
     private static int levels(Node root){
         if(root==null) return 0;
         return 1 + Math.max(levels(root.left),levels(root.right));
+    }
+    private static void levelOrder(Node root){
+        Queue<Node> q = new LinkedList<>();
+        q.add(root);
+        while(q.size()>0){
+            Node front = q.remove();
+            System.out.print(front.val+ " ");
+            if(front.left != null) q.add(front.left);
+            if(front.right != null) q.add(front.right);
+        }
+        System.out.println();
+    }
+    private static void levelOrderLineWise(Node root){
+        Queue<Pair> q = new LinkedList<>();
+        int currLevel = 0;
+        q.add(new Pair(root,0));
+        while(q.size()>0){
+            Pair front = q.remove();
+            if(front.level != currLevel){
+                currLevel++;
+                System.out.println();
+            }
+            System.out.print(front.node.val+ " ");
+            if(front.node.left != null) q.add(new Pair(front.node.left,front.level+1));
+            if(front.node.right != null) q.add(new Pair(front.node.right,front.level+1));
+        }
+        System.out.println();
     }
     private static void display(Node root){
         if(root==null) return;
