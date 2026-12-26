@@ -23,7 +23,10 @@ public class Implementation{
         System.out.println();
         System.out.println(size(a));
         System.out.println(sum(a));
-        System.out.print(prod(a));
+        System.out.println(prod(a));
+        System.out.println(max(a));
+        System.out.println(min(a));
+        System.out.println(levels(a));
     }
     private static int size(Node root){
         if(root==null) return 0;
@@ -36,6 +39,18 @@ public class Implementation{
     private static int prod(Node root){
         if(root==null) return 1;
         return root.val * prod(root.left) * prod(root.right);
+    }
+    private static int max(Node root){
+        if(root==null) return Integer.MIN_VALUE;
+        return Math.max(root.val,Math.max(max(root.left),max(root.right)));
+    }
+    private static int min(Node root){
+        if(root==null) return Integer.MAX_VALUE;
+        return Math.min(root.val,Math.min(min(root.left),min(root.right)));
+    }
+    private static int levels(Node root){
+        if(root==null) return 0;
+        return 1 + Math.max(levels(root.left),levels(root.right));
     }
     private static void display(Node root){
         if(root==null) return;
