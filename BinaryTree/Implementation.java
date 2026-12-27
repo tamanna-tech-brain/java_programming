@@ -41,6 +41,7 @@ public class Implementation{
         System.out.println(levels(a));
         levelOrder(a);
         levelOrderLineWise(a);
+        KthLevel(a,0,2);
     }
     private static int size(Node root){
         if(root==null) return 0;
@@ -93,6 +94,17 @@ public class Implementation{
         }
         System.out.println();
     }
+    private static void KthLevel(Node root, int level, int k) {
+    if(root == null) return;
+
+    if(level == k) {
+        System.out.print(root.val + " ");
+        return;
+    }
+
+    KthLevel(root.left, level + 1, k);
+    KthLevel(root.right, level + 1, k);
+}
     private static void display(Node root){
         if(root==null) return;
         // System.out.print(root.val+" ");
